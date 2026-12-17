@@ -223,7 +223,7 @@ sudo .venv/bin/python3 python-host-application/host_application.py \
 ### Usage
 
 ```sh
-usage: host_application.py [-h] -d DEVICE_PATH [-v {C0-microSD,C0-microSD+,C0-SD}] [-r] [-s] [--benchmark] [--iterations ITERATIONS] {CalculateAddition} ...
+usage: host_application.py [-h] -d DEVICE_PATH [-v {C0-microSD,C0-microSD+,C0-SD}] [-r] [-s] {CalculateAddition} ...
 
 Host application for the Signaloid C0 compute modules template application
 
@@ -240,9 +240,6 @@ options:
   -r, --reset-on-launch
                         Reset the core on launch. Ignored on the C0-microSD.
   -s, --stop-on-exit    Stop the core on exit. Ignored on the C0-microSD.
-  --benchmark           Enable benchmarking
-  --iterations ITERATIONS
-                        Benchmarking iterations. Default: 20
 ```
 
 ## Signaloid SoC application
@@ -291,7 +288,6 @@ this register to know when a result is ready.
 | `make download`  | Download the firmware binary.                                                                                         |
 | `make flash`     | Flash the downloaded binary to the module (selects the correct flasher from `DEVICE_TYPE`).                           |
 | `make run-all`   | Run commands with default inputs. Creates the needed Python virtual environment if needed.                            |
-| `make bench-all` | Run commands with default inputs in benchmark mode. Creates the needed Python virtual environment if needed.          |
 | `make start`     | Start the Signaloid SoC core (on supported compute modules).                                                          |
 | `make stop`      | Stop the Signaloid SoC core (on supported compute modules).                                                           |
 | `make reset`     | Reset the Signaloid SoC core (on supported compute modules).                                                          |
@@ -299,15 +295,6 @@ this register to know when a result is ready.
 | `make venv`      | Create the virtual environment needed for running the host application.                                               |
 | `make clean`     | Remove the downloaded binary and build id of the selected core.                                                       |
 | `make clean-all` | Remove the repository id, and the build ids and binaries of every core.                                               |
-
-### Benchmarking
-
-The `ITERATIONS` variable controls how many times each command runs on the
-device. This is used to measure per-iteration execution time. It defaults to 20.
-
-```sh
-make bench-all ITERATIONS=100
-```
 
 ### Windows (Git Bash)
 
