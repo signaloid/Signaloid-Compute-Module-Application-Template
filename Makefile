@@ -248,14 +248,3 @@ run-all: $(VENV_DIR)
 	@printf '\n- Running the host application\n'
 	$(SELECTED_RUN_CMD) CalculateAddition 5.0 6.0 4.0 7.5
 	@printf '\n- Finished successfully\n'
-
-# Iterations to use for benchmarking
-ITERATIONS ?= 20
-
-# Base command to run the host application in benchmark mode
-RUN_BENCH_CMD=$(RUN_CMD) --benchmark --iterations "${ITERATIONS}"
-
-# Benchmark application commands. Useful for testing.
-bench-all:
-	@printf '\n- Start benchmarking\n'
-	@$(MAKE) -e SELECTED_RUN_CMD='$$(RUN_BENCH_CMD)' run-all
